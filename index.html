@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HealTrack 💖</title>
+
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav class="navbar">
+  <div class="logo">💖 HealTrack</div>
+</nav>
+
+<!-- CONTAINER -->
+<div class="container">
+
+<!-- INPUT -->
+<div id="inputPage">
+  <h1>🌸 Cek Kesehatan</h1>
+
+  <input id="nama" placeholder="Nama">
+  
+  <select id="gender">
+    <option>👦 Laki-laki</option>
+    <option>👧 Perempuan</option>
+  </select>
+
+  <input id="suhu" type="number" placeholder="Suhu 🌡️">
+
+  <button onclick="proses()">Cek 💖</button>
+</div>
+
+<!-- HASIL -->
+<div id="hasilPage" class="hidden">
+  <h1>💗 Hasil</h1>
+
+  <div id="hasil"></div>
+
+  <div class="detail-box">
+    <p id="sakit"></p>
+    <p id="keluhan"></p>
+    <p id="saran"></p>
+    <p id="penyebab"></p>
+  </div>
+
+  <canvas id="chart"></canvas>
+
+  <button onclick="location.reload()">🔄 Ulang</button>
+</div>
+
+</div>
+
+<script>
+
+// PROSES VARIASI HASIL
+function proses(){
+
+let nama = document.getElementById("nama").value;
+let gender = document.getElementById("gender").value;
+let suhu = parseFloat(document.getElementById("suhu").value);
+
+let sakit, keluhan, saran, penyebab;
+
+// ❄️ HIPOTERMIA
+if(suhu < 36){
+
+let data = [
+{
+sakit:"Hipotermia ringan ❄️",
+keluhan:"Menggigil & lemas",
+saran:"Minum hangat & selimut",
+penyebab:"Cuaca dingin"
+},
+{
+sakit:"Suhu tubuh rendah ❄️",
+keluhan:"Lemas & sulit fokus",
+saran:"Istirahat & makan hangat",
+penyebab:"Kurang asupan energi"
+}
+];
+
+let pick = data[Math.floor(Math.random()*data.length)];
+
+sakit=pick.sakit;
+keluhan=pick.keluhan;
+saran=pick.saran;
+penyebab=pick.penyebab;
+
+}
+
+// 💖 NORMAL
+else if(suhu <= 37.5){
+
+let data = [
+{
+sakit:"Sehat optimal 💖",
+keluhan:"Tidak ada keluhan",
+saran:"Pertahankan pola hidup sehat",
+penyebab:"Kondisi stabil"
+},
+{
+sakit:"Normal stabil 🌸",
+keluhan:"Tubuh fit & bugar",
+saran:"Olahraga rutin",
+penyebab:"Imunitas baik"
+}
+];
+
+let pick = data[Math.floor(Math.random()*data.length)];
+
+sakit=pick.sakit;
+keluhan=pick.keluhan;
+saran=pick.saran;
+penyebab=pick.penyebab;
+
+}
+
+// 🔥 DEMAM
+else{
+
+let data = [
+{
+sakit:"Demam virus 🔥",
+keluhan:"Panas & pusing",
+saran:"Istirahat & obat",
+penyebab:"Infeksi virus"
+},
+{
+sakit:"Demam ringan 🤒",
+keluhan:"Badan panas & lemas",
+saran:"Minum air putih",
+penyebab:"Kelelahan"
+},
+{
+sakit:"Infeksi ringan 🔥",
+keluhan:"Demam & sakit kepala",
+saran:"Vitamin & istirahat",
+penyebab:"Daya tahan turun"
+}
+];
+
+let pick = data[Math.floor(Math.random()*data.length)];
+
+sakit=pick.sakit;
+keluhan=pick.keluhan;
+saran=pick.saran;
+penyebab=pick.penyebab;
+
+}
+
+// OUTPUT
+document.getElementById("hasil").innerHTML=`
+🌸 ${nama}<br>
+💗 ${gender}<br>
+🌡️ ${suhu}°C
+`;
+
+document.getElementById("sakit").innerHTML="💊 "+sakit;
+document.getElementById("keluhan").innerHTML="😣 "+keluhan;
+document.getElementById("saran").innerHTML="💖 "+saran;
+document.getElementById("penyebab").innerHTML="🧠 "+penyebab;
+
+// CHART
+new Chart(document.getElementById("chart"),{
+type:"line",
+data:{
+labels:["Awal","Sekarang"],
+datasets:[{
+label:"Suhu 🌡️",
+data:[36,suhu],
+borderColor:"#ff4da6",
+tension:0.4
+}]
+}
+});
+
+// SHOW RESULT
+document.getElementById("inputPage").classList.add("hidden");
+document.getElementById("hasilPage").classList.remove("hidden");
+
+}
+
+</script>
+
+</body>
+</html>
